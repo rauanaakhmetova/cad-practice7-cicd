@@ -1,7 +1,192 @@
-{"widgets":[
-{"type":"alarm","x":0,"y":0,"width":24,"height":2,"properties":{"title":"Alarm status","alarms":["arn:aws:cloudwatch:eu-north-1:757859395104:alarm:p8-orders-placed-dlq-not-empty"]}},
-{"type":"metric","x":0,"y":2,"width":12,"height":6,"properties":{"title":"Traffic: invocations and orders placed","region":"eu-north-1","view":"timeSeries","period":60,"stat":"Sum","metrics":[["AWS/Lambda","Invocations","FunctionName","create-order"],["AWS/Lambda","Invocations","FunctionName","get-order"],["CourseProject/Orders","OrdersPlaced","Stage","prod","Route","/orders"]]}},
-{"type":"metric","x":12,"y":2,"width":12,"height":6,"properties":{"title":"Errors: Lambda errors and DLQ depth","region":"eu-north-1","view":"timeSeries","period":60,"metrics":[["AWS/Lambda","Errors","FunctionName","create-order",{"stat":"Sum"}],["AWS/Lambda","Errors","FunctionName","get-order",{"stat":"Sum"}],["AWS/SQS","ApproximateNumberOfMessagesVisible","QueueName","orders-placed-dlq",{"stat":"Maximum"}]],"annotations":{"horizontal":[{"label":"DLQ alarm threshold","value":0}]}}},
-{"type":"metric","x":0,"y":8,"width":12,"height":6,"properties":{"title":"Latency: create-order duration p50/p95/p99","region":"eu-north-1","view":"timeSeries","period":60,"metrics":[["AWS/Lambda","Duration","FunctionName","create-order",{"stat":"p50"}],["...",{"stat":"p95"}],["...",{"stat":"p99"}]]}},
-{"type":"metric","x":12,"y":8,"width":12,"height":6,"properties":{"title":"Saturation: concurrency, throttles, queue age","region":"eu-north-1","view":"timeSeries","period":60,"metrics":[["AWS/Lambda","ConcurrentExecutions","FunctionName","create-order",{"stat":"Maximum"}],["AWS/Lambda","Throttles","FunctionName","create-order",{"stat":"Sum"}],["AWS/SQS","ApproximateAgeOfOldestMessage","QueueName","orders-placed-queue",{"stat":"Maximum"}]]}}
-]}
+{
+ "widgets": [
+  {
+   "type": "alarm",
+   "x": 0,
+   "y": 0,
+   "width": 24,
+   "height": 2,
+   "properties": {
+    "title": "Alarm status",
+    "alarms": [
+     "arn:aws:cloudwatch:eu-north-1:757859395104:alarm:p8-orders-placed-dlq-not-empty"
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 0,
+   "y": 2,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Traffic: invocations and orders placed",
+    "region": "eu-north-1",
+    "view": "timeSeries",
+    "period": 60,
+    "stat": "Sum",
+    "metrics": [
+     [
+      "AWS/Lambda",
+      "Invocations",
+      "FunctionName",
+      "create-order"
+     ],
+     [
+      "AWS/Lambda",
+      "Invocations",
+      "FunctionName",
+      "get-order"
+     ],
+     [
+      "CourseProject/Orders",
+      "OrdersPlaced",
+      "Stage",
+      "prod",
+      "Route",
+      "/orders"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 12,
+   "y": 2,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Errors: Lambda errors, handled failures, DLQ depth",
+    "region": "eu-north-1",
+    "view": "timeSeries",
+    "period": 60,
+    "metrics": [
+     [
+      "AWS/Lambda",
+      "Errors",
+      "FunctionName",
+      "create-order",
+      {
+       "stat": "Sum"
+      }
+     ],
+     [
+      "AWS/Lambda",
+      "Errors",
+      "FunctionName",
+      "get-order",
+      {
+       "stat": "Sum"
+      }
+     ],
+     [
+      "CourseProject/Orders",
+      "OrdersFailed",
+      "Stage",
+      "prod",
+      "Route",
+      "/orders",
+      {
+       "stat": "Sum"
+      }
+     ],
+     [
+      "AWS/SQS",
+      "ApproximateNumberOfMessagesVisible",
+      "QueueName",
+      "orders-placed-dlq",
+      {
+       "stat": "Maximum"
+      }
+     ]
+    ],
+    "annotations": {
+     "horizontal": [
+      {
+       "label": "DLQ alarm threshold",
+       "value": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "metric",
+   "x": 0,
+   "y": 8,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Latency: create-order duration p50/p95/p99",
+    "region": "eu-north-1",
+    "view": "timeSeries",
+    "period": 60,
+    "metrics": [
+     [
+      "AWS/Lambda",
+      "Duration",
+      "FunctionName",
+      "create-order",
+      {
+       "stat": "p50"
+      }
+     ],
+     [
+      "...",
+      {
+       "stat": "p95"
+      }
+     ],
+     [
+      "...",
+      {
+       "stat": "p99"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "type": "metric",
+   "x": 12,
+   "y": 8,
+   "width": 12,
+   "height": 6,
+   "properties": {
+    "title": "Saturation: concurrency, throttles, queue age",
+    "region": "eu-north-1",
+    "view": "timeSeries",
+    "period": 60,
+    "metrics": [
+     [
+      "AWS/Lambda",
+      "ConcurrentExecutions",
+      "FunctionName",
+      "create-order",
+      {
+       "stat": "Maximum"
+      }
+     ],
+     [
+      "AWS/Lambda",
+      "Throttles",
+      "FunctionName",
+      "create-order",
+      {
+       "stat": "Sum"
+      }
+     ],
+     [
+      "AWS/SQS",
+      "ApproximateAgeOfOldestMessage",
+      "QueueName",
+      "orders-placed-queue",
+      {
+       "stat": "Maximum"
+      }
+     ]
+    ]
+   }
+  }
+ ]
+}
