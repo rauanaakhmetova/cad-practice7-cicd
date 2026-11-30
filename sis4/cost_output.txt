@@ -1,0 +1,17 @@
+Component (per 1,000,000 orders, eu-north-1)                 USD
+HTTP API request (front door, slide 28)                     1.06
+Lambda create-order: requests                               0.20
+Lambda create-order: compute 128 MB x 125 ms (arm64)        0.21
+DynamoDB: 1 conditional PutItem (1 WRU)                     0.67
+EventBridge: 1 OrderPlaced event                            1.00
+SQS: ~2 requests per message                                0.80
+Lambda consumer: requests (batch of 4)                      0.05
+Lambda consumer: compute 128 MB x 404 ms per batch          0.17
+DynamoDB: transaction of 2 writes (4 WRU)                   2.68
+CloudWatch Logs ingestion (1.61 KB + 0.27 KB)               0.95
+X-Ray traces (5 % sampled)                                  0.25
+TOTAL per 1M orders                                         8.03
+Per order: $0.0000080   observability share: 15 %
+Fixed per month: 2 custom metrics + 1 alarm = $0.70; dashboard 0 (first 3 free)
+If logs were 10 KB/request (print(event) + DEBUG, slide 29): logs alone = $5.15 per 1M
+At 100,000 orders/month: $0.80 + fixed $0.70 (before free tier)
