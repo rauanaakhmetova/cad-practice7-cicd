@@ -32,3 +32,37 @@ filter @type = "REPORT"
 | stats pct(@duration, 95) as p95, count(*) as calls by @log, bin(5m)
 | sort p95 desc
 ```
+
+## SIS 4: Structured logging, observability and cost (eu-north-1)
+
+Reuses Practice 8 (EMF metric, DLQ alarm + SNS, dashboard, X-Ray tracing, budget) and adds:
+
+| Item | What was done |
+|---|---|
+| Structured logging | `create-order` uses Lambda **Log format = JSON**, application and system log level **INFO** (no code change needed to switch DEBUG in dev). Every request logs one event with `correlationId`, `route`, `orderId`, `statusCode`, `durationMs`; failures log `order_failed` with `errorCode` at WARNING/ERROR. The whole event, headers and tokens are never logged. Code: [`sis4/lambda_function.py`](sis4/lambda_function.py) |
+| Correlation ID | Taken from the `X-Correlation-Id` header or generated at the edge, written to every log line and to the EMF line, passed to the consumer inside the EventBridge event detail, and returned in the response header |
+| Handled-failure metric | EMF metric `OrdersFailed` (same namespace and dimensions as `OrdersPlaced`), added to the Errors widget of `p8-orders-service` ([`practice8/dashboard.json`](practice8/dashboard.json)) |
+| Saved queries (slide 11) | `sis4/top-errors-by-type`, `sis4/p95-latency-per-route`, `sis4/one-request-by-correlation-id` (text below) |
+| Tags | `Project=CourseProject-Orders`, `Environment=prod`, `Owner=rauanaakhmetova` on the 4 Lambda functions, DynamoDB table, 4 SQS queues, SNS topic, alarm and log groups |
+| Cost estimate | [`sis4/COST_ESTIMATE.md`](sis4/COST_ESTIMATE.md): **$8.03 per 1M orders (~$0.000008 per order)** with eu-north-1 prices from the AWS Price List API |
+
+### Saved Logs Insights queries
+```
+# sis4/top-errors-by-type
+fields @timestamp, errorCode, route
+| filter message = "order_failed"
+| stats count(*) as n by errorCode, route
+| sort n desc | limit 20
+
+# sis4/p95-latency-per-route
+filter ispresent(durationMs)
+| stats pct(durationMs, 95) as p95, count(*) as calls by route, bin(5m)
+| sort p95 desc
+
+# sis4/one-request-by-correlation-id
+fields @timestamp, @log, level, message, orderId, errorCode, statusCode, durationMs
+| filter correlationId = "c-sis4-demo-425"
+| sort @timestamp asc
+```
+
+Note: the Lambda JSON log formatter reserves the key `errorType` (used for exceptions) and drops it from `extra`, so the field is called `errorCode`.
